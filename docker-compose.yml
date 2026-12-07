@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: starbright-web
+    container_name: starbright
+    ports:
+      - "8080:80"          # browse at http://localhost:8080  (change the LEFT side to use another host port, e.g. "80:80")
+    restart: unless-stopped
+
+    # Live editing without rebuilding: uncomment to mount the source,
+    # then refresh the browser. Remove for production (uses the built-in COPY instead).
+    # volumes:
+    #   - ./index.html:/usr/share/nginx/html/index.html:ro
+    #   - ./favicon.ico:/usr/share/nginx/html/favicon.ico:ro
+    #   - ./assets:/usr/share/nginx/html/assets:ro

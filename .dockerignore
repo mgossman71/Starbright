@@ -1,0 +1,13 @@
+# build context trims these out of the image
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+Images/
+*.log
+_tmp/
+

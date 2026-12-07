@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starbright Lighting &amp; Sound — Big Dreams. Bright Lights.</title>
+  <meta name="description" content="Starbright Lighting &amp; Sound — architectural LED, stage &amp; event lighting, and pro sound. A bright little corner built to celebrate loving what you do. Dream it, then light it." />
+
+  <!-- Favicon set generated from the logo's gold star -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#05070F" />
+
+  <!-- Social preview -->
+  <meta property="og:title" content="Starbright Lighting &amp; Sound" />
+  <meta property="og:description" content="Big dreams. Bright lights. Light, sound, and the spark of loving what you do." />
+  <!-- og:image must be an absolute URL for Facebook/Slack/iMessage previews.
+       Points at the public GitHub copy; switch to https://<your-domain>/assets/img/logo-hero.jpg once the site has a domain. -->
+  <meta property="og:image" content="https://raw.githubusercontent.com/mgossman71/Starbright/main/assets/img/logo-hero.jpg" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip" href="#home">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Starbright Lighting and Sound home">
+        <span class="brand-star" aria-hidden="true">
+          <svg viewBox="0 0 512 512"><polygon fill="url(#navgold)" points="256,14 306,206 498,256 306,306 256,498 206,306 14,256 206,206"/><defs><linearGradient id="navgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="0.5" stop-color="#F5C518"/><stop offset="1" stop-color="#E09A12"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">STAR<strong>BRIGHT</strong></span>
+          <span class="brand-sub">LIGHTING &amp; SOUND</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#dream">The Dream</a>
+        <a href="#beatmaker">Beat Maker</a>
+        <a href="#glow">Your Glow</a>
+        <a href="#dreambig">Dream Big</a>
+        <a href="#contact" class="nav-cta">Send a Note</a>
+      </nav>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="led-strip" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-beams" aria-hidden="true">
+        <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Lighting &amp; Sound · Minnesota</p>
+          <h1 class="h1">Turning ordinary nights into <span class="hl">light shows.</span></h1>
+          <p class="lead">Starbright is all about light and sound — architectural glow, stage lighting, and pro audio that lifts a whole room off the ground. This is a bright little corner to imagine it, play with it, and dream it big.</p>
+          <div class="hero-actions">
+            <a href="#beatmaker" class="btn btn-gold">Make a beat</a>
+            <a href="#dream" class="btn btn-ghost">Why it exists</a>
+          </div>
+          <ul class="hero-meta">
+            <li><b>Architectural LED</b><span>permanent glow</span></li>
+            <li><b>Stage &amp; Event</b><span>shows that pop</span></li>
+            <li><b>Pro Sound</b><span>clean &amp; loud</span></li>
+          </ul>
+        </div>
+        <figure class="hero-logo">
+          <button class="hero-logo-frame" id="heroLogo" type="button" aria-label="View the Starbright logo full size">
+            <img src="/assets/img/logo-hero.jpg" width="1536" height="1024" fetchpriority="high"
+                 alt="Starbright Lighting &amp; Sound Company logo: a modern house trimmed in rainbow LED lights at night, a Santa hat on the Starbright name, a string of colored bulbs, moving-head lights, speakers and a DJ console" />
+          </button>
+        </figure>
+      </div>
+      <a class="scroll-hint" href="#trust" aria-label="Scroll down"><span></span></a>
+    </section>
+    <!-- TRUST / SERVICE MARQUEE -->
+    <section class="trust" id="trust" aria-label="What we do at a glance">
+      <div class="marquee" id="marquee">
+        <div class="marquee-track">
+          <span>Permanent Architectural LED</span><span class="sepd">✦</span>
+          <span>Stage &amp; Event Lighting</span><span class="sepd">✦</span>
+          <span>Pro Sound Systems</span><span class="sepd">✦</span>
+          <span>DJ &amp; Party Packages</span><span class="sepd">✦</span>
+          <span>App &amp; Color Control</span><span class="sepd">✦</span>
+          <span>Seasonal &amp; Holiday Glow</span><span class="sepd">✦</span>
+          <span>Permanent Architectural LED</span><span class="sepd">✦</span>
+          <span>Stage &amp; Event Lighting</span><span class="sepd">✦</span>
+          <span>Pro Sound Systems</span><span class="sepd">✦</span>
+          <span>DJ &amp; Party Packages</span><span class="sepd">✦</span>
+          <span>App &amp; Color Control</span><span class="sepd">✦</span>
+          <span>Seasonal &amp; Holiday Glow</span><span class="sepd">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE DREAM -->
+    <section class="section" id="dream">
+      <div class="wrap">
+        <div class="dream-grid">
+          <div class="dream-copy">
+            <p class="kicker">01 — The Dream</p>
+            <h2 class="h2">Every good thing starts with someone who <em>loves</em> it.</h2>
+            <p class="body">Every craft, every company, every big idea begins the same way — with someone who can&rsquo;t stop thinking about it. Who lights up talking about it. Who would do it for the pure joy of the thing itself.</p>
+            <p class="body">Starbright Lighting &amp; Sound is one of those sparks, kept small on purpose. It exists to celebrate that feeling — and to remind you the dream is always worth starting, no matter how small you are when you begin.</p>
+            <blockquote class="quote">&ldquo;Big dreams. Bright lights.&rdquo;<span>— the whole idea in three words</span></blockquote>
+          </div>
+          <aside class="dream-side">
+            <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-lab">spark that starts it all</span></div>
+            <div class="stat"><span class="stat-num" data-count="0">0</span><span class="stat-lab">reasons not to try</span></div>
+            <div class="stat"><span class="stat-inf">&#8734;</span><span class="stat-lab">lights still to hang</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- BEAT MAKER -->
+    <section class="section bm-section" id="beatmaker">
+      <div class="wrap">
+        <p class="kicker">02 — Make a Beat</p>
+        <h2 class="h2">The Beat Maker</h2>
+        <p class="sub">Make your own song from a loop. Stack kicks, hats, bass and chords, pick the chords, set the tempo and press play.</p>
+        <div class="bm">
+          <canvas id="bmCanvas" aria-label="Beat Maker visualizer — beams and equalizer react to your beat"></canvas>
+          <div class="lab-eq bm-eq" id="bmEq" aria-hidden="true"></div>
+          <div class="pad-grid" id="padGrid"></div>
+        </div>
+        <p class="bm-jam"><b>Play along live:</b> tap a pad above, or press the letter shown on it (<kbd>A</kbd> to <kbd>K</kbd>) on your keyboard.</p>
+        <ol class="bm-steps" aria-label="How the Beat Maker works">
+          <li><strong>Pick a beat</strong>Choose one from the Beat menu, or press Clear to start from scratch.</li>
+          <li><strong>Click squares to add sounds</strong>Each row is one sound. The loop plays the columns from left to right, 1 to 16. Click a sound&rsquo;s name to hear it.</li>
+          <li><strong>Choose your chords</strong>Pick a chord for each of loops 1 to 4, or pick a mood. The bass, lead and chord rows follow them.</li>
+          <li><strong>Press Play</strong>Keep changing squares, chords and tempo while it loops.</li>
+        </ol>
+        <div class="seq" id="seq">
+          <div class="seq-bar">
+            <button class="btn btn-gold" id="seqPlay" type="button" aria-pressed="false">&#9654; Play</button>
+            <label class="seq-tempo">Tempo
+              <input type="range" id="seqTempo" min="60" max="180" step="1" value="110" />
+              <output id="seqBpm" for="seqTempo">110</output><span>BPM</span>
+            </label>
+            <label class="seq-preset">Beat
+              <select id="seqPreset">
+                <option value="custom" disabled>My beat (edited)</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost" id="seqClear" type="button">Clear</button>
+          </div>
+          <div class="seq-chords">
+            <div class="seq-chords-head">
+              <span class="seq-chords-title">Chords <small>Each loop plays its own chord. A mood sets the chords, the tempo and the synth sound.</small></span>
+              <label class="seq-mood">Mood
+                <select id="seqMood">
+                  <option value="custom" disabled>My chords</option>
+                </select>
+              </label>
+            </div>
+            <div class="seq-chord-slots" id="seqChordSlots"></div>
+            <p class="seq-chord-hint" id="seqChordHint" hidden>
+              Your <b>Chord</b> row is empty, so you&rsquo;ll barely hear these chords.
+              <button type="button" id="seqAddChords">Add chords to my beat</button>
+            </p>
+          </div>
+          <div class="seq-scroll">
+            <div class="seq-grid" id="seqGrid" role="group" aria-label="Step sequencer: 8 sounds by 16 steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN YOUR GLOW -->
+    <section class="section glow-section" id="glow">
+      <div class="wrap">
+        <p class="kicker">03 — Design Your Glow</p>
+        <h2 class="h2">One install. Every night of the year.</h2>
+        <p class="sub">Permanent LED trim stays on the house all year, ready for any occasion. Pick a night, choose an effect and make the colors yours. Turn on the music and watch the house dance.</p>
+        <div class="glow-app">
+          <div class="glow-stage">
+            <canvas id="glowCanvas" role="img" aria-label="A house at night trimmed with permanent LED lights"></canvas>
+            <div class="glow-badge" id="glowBadge" aria-live="polite"><span id="glowMonth">Tonight</span><b id="glowScene">Christmas</b></div>
+            <button class="glow-power on" id="glowPower" type="button" aria-pressed="true" aria-label="Turn the lights off">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg>
+            </button>
+            <span class="glow-hint" aria-hidden="true">Tap the house for a sparkle</span>
+            <div class="glow-year" id="glowYear" hidden>
+              <div class="glow-year-track"><div class="glow-year-fill" id="glowYearFill"></div></div>
+              <div class="glow-year-months" id="glowYearMonths"></div>
+            </div>
+          </div>
+          <div class="glow-panel">
+            <button class="glow-music" id="glowMusic" type="button" aria-pressed="false">
+              <span class="glow-music-ic" aria-hidden="true">&#9835;</span>
+              <span class="glow-music-txt"><b id="glowMusicLabel">Play music</b><small id="glowMusicSub">The lights dance to the beat</small></span>
+            </button>
+            <div>
+              <h3 class="glow-h">Pick a night</h3>
+              <div class="glow-scenes" id="glowScenes" role="group" aria-label="Occasions"></div>
+            </div>
+            <div>
+              <h3 class="glow-h">Effect</h3>
+              <div class="glow-effects" id="glowEffects" role="group" aria-label="Light effects"></div>
+            </div>
+            <div class="glow-row">
+              <div>
+                <h3 class="glow-h">Your colors</h3>
+                <div class="glow-colors" id="glowColors"></div>
+              </div>
+              <div class="glow-sliders">
+                <label>Speed <input type="range" id="glowSpeed" min="1" max="10" value="5" /></label>
+                <label>Brightness <input type="range" id="glowBright" min="2" max="10" value="9" /></label>
+              </div>
+            </div>
+            <div class="glow-toggles">
+              <label class="glow-check"><input type="checkbox" id="glowSnow" checked /> Falling snow</label>
+            </div>
+            <div class="glow-seasons">
+              <h3 class="glow-h">One install, every season</h3>
+              <p class="glow-seasons-txt">Watch the same house light up for every holiday, January through December. It takes about 30 seconds.</p>
+              <div class="glow-actions">
+                <button class="btn btn-ghost" id="glowTour" type="button" aria-pressed="false">&#9654; Watch the seasons change</button>
+                <button class="btn btn-ghost" id="glowShare" type="button">Copy link to my design</button>
+              </div>
+            </div>
+            <p class="glow-note" id="glowNote" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- DREAM BIG WALL -->
+    <section class="section words" id="dreambig">
+      <div class="wrap">
+        <p class="kicker">04 — Dream Big</p>
+        <h2 class="h2">A wall of encouragement.</h2>
+        <p class="sub">Every dream runs on a little cheer. Drop a note below and it lights up right here.</p>
+        <div class="words-grid" id="dreamBigGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="kicker">05 — Send a Note</p>
+          <h2 class="h2">Add to the wall.</h2>
+          <p class="body">No orders, no quotes — just kind words. Drop a note and it&rsquo;ll light up the Dream Big wall with everyone else&rsquo;s.</p>
+          <div class="contact-facts">
+            <div><b>Home base</b><span>Twin Cities &amp; around, Minnesota</span></div>
+            <div><b>Right now</b><span>Dreaming, learning, sketching light plots</span></div>
+            <div><b>One day</b><span>Lighting &amp; sound, for real</span></div>
+          </div>
+        </div>
+        <form class="note-form" id="noteForm" novalidate>
+          <div class="fld">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" placeholder="e.g. Aunt Karen" required />
+          </div>
+          <div class="fld">
+            <label for="fCity">Where you&rsquo;re from</label>
+            <input id="fCity" name="city" type="text" placeholder="City, state" />
+          </div>
+          <div class="fld">
+            <label for="fMsg">Your note</label>
+            <textarea id="fMsg" name="message" rows="4" placeholder="What would you light up if it were your house?" required></textarea>
+          </div>
+          <button class="btn btn-gold btn-full" type="submit">Send encouragement</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/img/wordmark.png" alt="Starbright Lighting &amp; Sound" />
+        <p class="footer-tag">Big dreams. Bright lights.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Around the site</h4>
+          <a href="#dream">The Dream</a>
+          <a href="#beatmaker">Beat Maker</a>
+          <a href="#glow">Design Your Glow</a>
+          <a href="#dreambig">Dream Big</a>
+        </div>
+        <div>
+          <h4>Minnesota, USA</h4>
+          <span>A dream, kept bright.</span>
+          <div class="socials" id="socials"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span id="year"></span> Starbright Lighting &amp; Sound — Minnesota.</span>
+      <span>Made with big dreams and brighter lights.</span>
+    </div>
+  </footer>
+
+  <!-- Gallery lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <img id="lbImg" alt="" />
+    <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/stage.js" defer></script>
+  <script src="/assets/js/beatmaker.js" defer></script>
+  <script src="/assets/js/glow.js" defer></script>
+</body>
+</html>
+
+
+
+
+

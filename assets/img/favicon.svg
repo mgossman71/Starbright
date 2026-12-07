@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9A8"/>
+      <stop offset="0.5" stop-color="#F5C518"/>
+      <stop offset="1" stop-color="#E09A12"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <polygon filter="url(#soft)" fill="url(#g)"
+    points="256,14 306,206 498,256 306,306 256,498 206,306 14,256 206,206"/>
+  <polygon fill="#FFF7D6"
+    points="256,150 278,236 360,256 278,276 256,362 234,276 152,256 234,236"/>
+</svg>
