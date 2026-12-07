@@ -146,14 +146,6 @@
     if (Array.isArray(saved)) saved.forEach(n => { if (n && n.name && n.msg) addCheer(noteToCheer(n), false); });
   } catch (_) {}
 
-  /* socials */
-  const soc = $('#socials');
-  if (soc) soc.innerHTML = [
-    { a: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/><rect x="3.5" y="3.5" width="17" height="17" rx="5"/>', l: 'Instagram', h: 'https://instagram.com' },
-    { a: '<path d="M14 8h3V5h-3a4 4 0 0 0-4 4v2H8v3h2v6h3v-6h2.5l.5-3H13V9a1 1 0 0 1 1-1Z"/>', l: 'Facebook', h: 'https://facebook.com' },
-    { a: '<path d="M4 4l7 9m0 0l6 7M4 20l7-7m6-9l-6 7"/>', l: 'X', h: 'https://x.com' },
-    { a: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/>', l: 'Email', h: 'mailto:hello@starbright.example' }
-  ].map(s => `<a href="${s.h}" aria-label="${s.l}" ${s.h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s.a}</svg></a>`).join('');
 
 
   /* reveal dynamic cheer cards (rendered after the observer was built) */
