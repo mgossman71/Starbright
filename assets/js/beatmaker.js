@@ -252,7 +252,8 @@
       var prog = S.getProgression(); prog[i] = sel.value;
       S.setProgression(prog);
       mood = 'custom'; moodSel.value = 'custom';
-      if (!S.isPlaying('beatmaker')) S.previewChord(sel.value); /* hear it while stopped */
+      /* hear it while stopped, with its loop box lit */
+      if (!S.isPlaying('beatmaker')) S.previewProgression([sel.value], 0.9, function (k) { markLoop(k < 0 ? -1 : i); });
       save();
     });
   });
@@ -271,7 +272,8 @@
       /* instant feedback: hit the new chord for the loop that's playing right now */
       S.previewChord(m.chords[nowLoop > -1 ? nowLoop : 0]);
     } else {
-      S.previewProgression(m.chords, 60 / m.bpm * 2); /* hear all four chords, two beats each */
+      /* hear all four chords, two beats each, lighting each loop box as its chord plays */
+      S.previewProgression(m.chords, 60 / m.bpm * 2, markLoop);
     }
     save();
   });

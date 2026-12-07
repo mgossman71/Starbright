@@ -63,6 +63,7 @@
   var BPM = 110, stepDur = 60 / BPM / 4;
   var source = null, owner = null, bar = 0, lastHit = -1e9;
   var stepQ = [], stepListeners = [], transportListeners = [];
+  var previewTimers = [], previewDone = null;
 
   /* chord library (voiced around middle C) + the 4-chord progression, one chord per 16-step loop */
   var CHORDS = {
@@ -253,16 +254,27 @@
       chord(t, c.tones); bass(t, c.bass);
       react('chord');
     },
-    /* audition a whole progression: each chord in turn, `gap` seconds apart */
-    previewProgression: function (names, gap) {
+    /* audition a whole progression: each chord in turn, `gap` seconds apart.
+       onChord(i) fires as chord i sounds, and onChord(-1) when the demo ends or is cancelled.
+       Starting a new demo (or the transport) cancels the one in progress. */
+    previewProgression: function (names, gap, onChord) {
       ensure(); if (ac.state === 'suspended') ac.resume();
+      api.cancelPreview();
       gap = gap || 0.5;
-      var t0 = ac.currentTime + 0.02;
+      previewDone = onChord || null;
       names.forEach(function (n, i) {
-        var c = chordObj(n), t = t0 + i * gap;
-        chord(t, c.tones); bass(t, c.bass);
-        setTimeout(function () { react('chord'); }, i * gap * 1000);
+        previewTimers.push(setTimeout(function () {
+          var c = chordObj(n), t = ac.currentTime + 0.005;
+          chord(t, c.tones); bass(t, c.bass); react('chord');
+          if (onChord) onChord(i);
+        }, i * gap * 1000));
       });
+      previewTimers.push(setTimeout(function () { api.cancelPreview(); }, names.length * gap * 1000));
+    },
+    cancelPreview: function () {
+      previewTimers.forEach(clearTimeout); previewTimers = [];
+      var done = previewDone; previewDone = null;
+      if (done) done(-1);
     },
     TONES: Object.keys(TONES),
     setTone: function (name) { if (TONES[name]) tone = TONES[name]; },
@@ -281,6 +293,7 @@
     play: function (src, who) {
       if (typeof src !== 'function') return;
       ensure(); if (ac.state === 'suspended') ac.resume();
+      api.cancelPreview(); /* the real song takes over from a chord demo */
       if (playing) api.stop(true);
       source = src; owner = who || null;
       playing = true; nextTime = ac.currentTime + 0.06; step = 0; bar = 0; stepQ = [];
