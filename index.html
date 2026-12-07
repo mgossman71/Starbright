@@ -269,15 +269,20 @@
         <form class="note-form" id="noteForm" novalidate>
           <div class="fld">
             <label for="fName">Your name</label>
-            <input id="fName" name="name" type="text" placeholder="e.g. Aunt Karen" required />
+            <input id="fName" name="name" type="text" placeholder="e.g. Aunt Karen" maxlength="60" required />
           </div>
           <div class="fld">
             <label for="fCity">Where you&rsquo;re from</label>
-            <input id="fCity" name="city" type="text" placeholder="City, state" />
+            <input id="fCity" name="city" type="text" placeholder="City, state" maxlength="60" />
           </div>
           <div class="fld">
             <label for="fMsg">Your note</label>
-            <textarea id="fMsg" name="message" rows="4" placeholder="What would you light up if it were your house?" required></textarea>
+            <textarea id="fMsg" name="message" rows="4" placeholder="What would you light up if it were your house?" maxlength="500" required></textarea>
+          </div>
+          <!-- spam-bot trap: hidden from people, bots fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="fWebsite">Website</label>
+            <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <button class="btn btn-gold btn-full" type="submit">Send encouragement</button>
           <p class="form-note" id="formNote" role="status" aria-live="polite"></p>

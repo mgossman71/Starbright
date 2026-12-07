@@ -7,6 +7,8 @@ services:
     container_name: starbright
     ports:
       - "8080:80"          # browse at http://localhost:8080  (change the LEFT side to use another host port, e.g. "80:80")
+    depends_on:
+      - api
     restart: unless-stopped
 
     # Live editing without rebuilding: uncomment to mount the source,
@@ -15,3 +17,17 @@ services:
     #   - ./index.html:/usr/share/nginx/html/index.html:ro
     #   - ./favicon.ico:/usr/share/nginx/html/favicon.ico:ro
     #   - ./assets:/usr/share/nginx/html/assets:ro
+
+  # Dream Big wall notes. Not published to the host; nginx proxies /api/ to it.
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: starbright-api
+    container_name: starbright-api
+    restart: unless-stopped
+    volumes:
+      # The notes file lives in ./data on THIS machine, not inside Docker,
+      # so it survives restarts, rebuilds, updates, `docker compose down -v`
+      # and Docker cleanup. Back up ./data/notes.jsonl like any other file.
+      - ./data:/data

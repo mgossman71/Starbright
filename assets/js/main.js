@@ -140,11 +140,56 @@
       col: NOTE_COLORS[(name.length + msg.length) % NOTE_COLORS.length]
     };
   }
-  /* notes left on earlier visits come back onto the wall (newest first) */
-  try {
-    const saved = JSON.parse(localStorage.getItem('starbright_notes') || '[]');
-    if (Array.isArray(saved)) saved.forEach(n => { if (n && n.name && n.msg) addCheer(noteToCheer(n), false); });
-  } catch (_) {}
+  /* ---------- Dream Big wall: shared notes, stored by the notes service (/api/notes) ---------- */
+  const NOTES_API = '/api/notes';
+  const shownIds = new Set();
+  function showNote(n, fresh) {
+    if (!wg || !n || !n.name || !n.msg) return;
+    if (n.id) { if (shownIds.has(n.id)) return; shownIds.add(n.id); }
+    addCheer(noteToCheer(n), fresh);
+    const el = wg.firstElementChild;
+    if (!fresh && el) io.observe(el);   /* loaded notes use the scroll-reveal like the rest */
+  }
+  async function loadNotes() {
+    try {
+      const r = await fetch(NOTES_API, { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      const list = Array.isArray(data.notes) ? data.notes : [];
+      list.slice().reverse().forEach(n => showNote(n, false)); /* oldest first, so the newest ends up on top */
+      return true;
+    } catch (_) { return false; }
+  }
+  async function postNote(n) {
+    const r = await fetch(NOTES_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(n) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(body.error || 'Could not save the note.'), { status: r.status });
+    return body.note;
+  }
+  /* notes this browser kept before the shared wall existed */
+  function localNotes() {
+    try { const s = JSON.parse(localStorage.getItem('starbright_notes') || '[]'); return Array.isArray(s) ? s : []; }
+    catch (_) { return []; }
+  }
+  /* one-time move of those notes onto the shared wall; anything that fails stays for next visit */
+  async function migrateLocalNotes() {
+    const saved = localNotes();
+    if (!saved.length) return;
+    const left = [];
+    for (const n of saved) {
+      if (!n || !n.name || !n.msg) continue;
+      try { const s = await postNote({ name: n.name, city: n.city || '', msg: n.msg }); if (s) showNote(s, false); }
+      catch (_) { left.push(n); }
+    }
+    try {
+      if (left.length) localStorage.setItem('starbright_notes', JSON.stringify(left));
+      else localStorage.removeItem('starbright_notes');
+    } catch (_) {}
+  }
+  loadNotes().then(ok => {
+    if (ok) migrateLocalNotes();
+    else localNotes().forEach(n => showNote(n, false)); /* service unreachable: at least show this browser's own notes */
+  });
 
 
 
@@ -192,20 +237,31 @@
 
   /* ---------- contact form (encouragement only) ---------- */
   const form = $('#noteForm'), note = $('#formNote');
-  if (form) form.addEventListener('submit', (e) => {
+  let sending = false;
+  if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     const name = $('#fName').value.trim(), msg = $('#fMsg').value.trim(), city = $('#fCity').value.trim();
+    const website = (form.querySelector('[name="website"]') || {}).value || ''; /* spam-bot trap, empty for people */
     if (!name || !msg) { note.textContent = 'Add a name and a note, then send it on!'; note.className = 'form-note err'; return; }
+    const btn = form.querySelector('button[type="submit"]');
+    sending = true; if (btn) btn.disabled = true;
+    note.textContent = 'Sending your note…'; note.className = 'form-note';
     try {
-      const all = JSON.parse(localStorage.getItem('starbright_notes') || '[]');
-      all.push({ name, city, msg, at: Date.now() });
-      localStorage.setItem('starbright_notes', JSON.stringify(all));
-    } catch (_) {}
-    addCheer(noteToCheer({ name, city, msg }));
-    note.textContent = 'Thank you, ' + name.split(' ')[0] + '! Your note just lit up the Dream Big wall.';
-    note.className = 'form-note ok';
-    form.reset();
-    burst(form.querySelector('button'));
+      const saved = await postNote({ name, city, msg, website });
+      if (saved) showNote(saved, true);
+      note.textContent = 'Thank you, ' + name.split(' ')[0] + '! Your note just lit up the Dream Big wall.';
+      note.className = 'form-note ok';
+      form.reset();
+      burst(btn);
+    } catch (err) {
+      /* keep what they typed in the form so nothing is lost */
+      note.textContent = (err.status === 400 || err.status === 429) ? err.message
+        : 'Sorry, your note couldn’t be saved just now. It’s still in the form, so please try again in a moment.';
+      note.className = 'form-note err';
+    } finally {
+      sending = false; if (btn) btn.disabled = false;
+    }
   });
 
   function burst(anchor) {
